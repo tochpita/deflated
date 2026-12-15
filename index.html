@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deflated — every bit of a gzip or PNG file, explained</title>
+<meta name="description" content="An annotating DEFLATE decoder written from scratch. Hover any bit of a gzip, zlib or PNG file to see what it means, and any output byte to see the bits that produced it. Zero dependencies.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">▦ Deflated</span><span class="tag">every bit of a gzip, zlib or PNG file, decoded and explained</span></div>
+  <nav class="links">
+    <a href="tests/" target="_blank" rel="noopener">Tests</a>
+    <a href="https://github.com/tochpita/deflated" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<section class="inputbar">
+  <textarea id="text" spellcheck="false" aria-label="Text to compress"></textarea>
+  <div class="inputside">
+    <label class="fmt">Compress as
+      <select id="fmt"><option value="gzip">gzip</option><option value="deflate">zlib</option><option value="deflate-raw">raw DEFLATE</option></select>
+    </label>
+    <button id="compress" class="primary">Compress &amp; decode ↓</button>
+    <div class="or">or open a file</div>
+    <div class="row">
+      <label class="filebtn">Open .gz / .png / .zlib…<input type="file" id="file" hidden></label>
+    </div>
+    <div class="row samples">
+      <button data-sample="samples/tale.txt.gz">tale.txt.gz</button>
+      <button data-sample="samples/xor.png">xor.png</button>
+    </div>
+  </div>
+</section>
+
+<section id="summary" class="summary"></section>
+
+<main>
+  <section class="pane">
+    <div class="panehead"><h2>Compressed stream <span class="dim">— hover a field</span></h2>
+      <div class="legend" id="legend"></div></div>
+    <div id="bits" class="bits"></div>
+  </section>
+  <section class="pane">
+    <div class="panehead"><h2>Decompressed output <span class="dim">— hover a byte</span></h2>
+      <div class="seg" id="viewmode">
+        <button data-mode="origin" class="on">Literal / copied</button>
+        <button data-mode="cost">Bits per byte</button>
+      </div></div>
+    <div id="out" class="out"></div>
+    <div id="pngcmp" class="pngcmp"></div>
+  </section>
+  <aside class="pane detailpane">
+    <h2>Field</h2>
+    <div id="detail" class="detail"><p class="dim">Hover anything on the left or in the output.</p></div>
+    <h2>Blocks</h2>
+    <div id="blocks" class="blocks"></div>
+    <h2>Huffman code <span class="dim" id="codeTitle"></span></h2>
+    <div id="codes" class="codes"></div>
+  </aside>
+</main>
+
+<script src="inflate.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
